@@ -1,0 +1,73 @@
+
+Table User_account {
+    account_id int [pk]
+    email varchar (255) [not null, unique]
+    password varchar [not null]
+    account_created Date [not null]
+}
+
+
+Table Artist {
+  artist_id int [pk]
+  artist_name varchar (255) [not null]
+}
+
+Table Album {
+  album_id int [pk]
+  album_title varchar (255) [not null]
+  date_released date [not null]
+  genre varchar (255) [not null]
+}
+Table Album_Artist {
+    artist_id int [not null, Ref: > Artist.artist_id]
+    album_id int [not null, Ref: > Album.album_id]
+    indexes {
+    (artist_id, album_id) [pk]
+  }  
+}
+Table Liked_Track{
+    account_id int [not null, ref: > User_account.account_id]
+    track_id int [not null, Ref: > Track.track_id]
+    indexes {
+      (account_id, track_id) [pk]
+    }
+}
+
+Table Liked_Album{
+    account_id int [not null, ref: > User_account.account_id]
+    album_id int [not null, Ref: > Album.album_id]
+    indexes {
+      (account_id, album_id) [pk]
+    }
+}
+
+Table Track {
+    track_id int [pk]
+    track_name varchar (255) [not null]
+    track_duration int
+    album_id int [not null, Ref: > Album.album_id]
+
+}
+
+Table Track_Artist {
+    artist_id int [not null, Ref: > Artist.artist_id]
+    track_id int [not null, Ref: > Track.track_id]
+    indexes {
+    (track_id, artist_id) [pk]
+  }  
+}
+
+Table Playlist {
+  playlist_id int [pk]
+  playlist_name varchar [not null]
+  owner_id int [not null, Ref: > User_account.account_id]
+}
+
+Table Playlist_Track {
+  playlist_id int [not null, Ref: > Playlist.playlist_id]
+  track_id int [not null, Ref: > Track.track_id]
+  indexes {
+    (playlist_id, track_id) [pk]
+  }
+}
+
