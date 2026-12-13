@@ -1,6 +1,7 @@
 
 Table User_account {
     account_id int [pk]
+    user_name varchar (255) [not null, unique]
     email varchar (255) [not null, unique]
     password varchar [not null]
     account_created Date [not null]
@@ -44,7 +45,7 @@ Table Liked_Album{
 Table Track {
     track_id int [pk]
     track_name varchar (255) [not null]
-    track_duration int
+    track_duration int [not null]
     album_id int [not null, Ref: > Album.album_id]
 
 }
